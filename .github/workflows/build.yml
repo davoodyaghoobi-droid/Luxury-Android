@@ -1,0 +1,29 @@
+
+name: Build Luxury APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Build Android APK
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          workdir: .
+          buildozer_version: stable
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Luxury-APK
+          path: bin/*.apk
+          
