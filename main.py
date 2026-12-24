@@ -10,7 +10,7 @@ from kivy.utils import platform
 
 KV = r"""
 #:import dp kivy.metrics.dp
-
+from kivy.metrics import dp
 ScreenManager:
     HomeScreen:
     AddProductScreen:
